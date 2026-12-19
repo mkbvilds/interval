@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.data/
+dist/
+server-bundle/
+.env*
+!.env.example
+.impeccable/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+*.log

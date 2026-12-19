@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #09090a; -webkit-app-region: drag; }
+      body { display: grid; place-items: center; font: 600 13px -apple-system, system-ui, sans-serif; color: #8e8e93; }
+      .mark { display: flex; gap: 14px; justify-content: center; margin-bottom: 22px; }
+      .mark span { width: 22px; height: 64px; border-radius: 7px; background: #ff4a1c; animation: pulse 1.2s ease-in-out infinite; }
+      .mark span + span { opacity: .55; animation-delay: .2s; }
+      @keyframes pulse { 50% { transform: scaleY(.8); } }
+    </style>
+  </head>
+  <body>
+    <div><div class="mark"><span></span><span></span></div>Starting Interval…</div>
+  </body>
+</html>

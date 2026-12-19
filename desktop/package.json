@@ -1,0 +1,52 @@
+{
+  "name": "interval-desktop",
+  "productName": "Interval",
+  "version": "1.0.0",
+  "description": "Interval, your private film library, as a Mac app.",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-server": "node scripts/prepare-server.mjs",
+    "start": "npm run prepare-server && electron .",
+    "dev": "electron .",
+    "dist": "npm run prepare-server && electron-builder --mac --dir && node scripts/sign.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.interval.app",
+    "productName": "Interval",
+    "copyright": "Private build",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "splash.html",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dir"
+        }
+      ],
+      "extendInfo": {
+        "NSDocumentsFolderUsageDescription": "Interval reads the movie folders you choose.",
+        "NSDownloadsFolderUsageDescription": "Interval reads the movie folders you choose.",
+        "NSDesktopFolderUsageDescription": "Interval reads the movie folders you choose.",
+        "NSRemovableVolumesUsageDescription": "Interval plays films from external drives you choose."
+      }
+    },
+    "afterPack": "scripts/after-pack.cjs"
+  }
+}

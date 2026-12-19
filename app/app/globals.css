@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #09090a;
+  --color-bg-2: #131315;
+  --color-bg-3: #1c1c1f;
+  --color-bg-4: #27272b;
+  --color-fg: #f4f4f2;
+  --color-fg-2: #c9c9c6;
+  --color-muted: #8e8e93;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-accent: #ff4a1c;
+  --color-accent-2: #ff6a42;
+  --color-ok: #46d39a;
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-bricolage);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+  }
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+}
+
+:root {
+  --gutter: clamp(1rem, 4vw, 3.75rem);
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1d 0px, #242428 80px, #1a1a1d 160px) #1a1a1d;
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Range inputs used by the player volume slider */
+input[type="range"].slim {
+  appearance: none;
+  background: transparent;
+}
+input[type="range"].slim::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, white var(--fill, 0%), rgb(255 255 255 / 0.3) var(--fill, 0%));
+}
+input[type="range"].slim::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: white;
+}
+input[type="range"].slim::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.3);
+}
+input[type="range"].slim::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: white;
+}
+input[type="range"].slim::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Mac app window ----
+   The window has no title bar: the top strip of each page acts as one (drag to
+   move the window) and leaves room for the red/yellow/green buttons. */
+.desktop [data-titlebar] {
+  -webkit-app-region: drag;
+  padding-left: max(var(--gutter), 88px);
+}
+.desktop [data-titlebar] a,
+.desktop [data-titlebar] button,
+.desktop [data-titlebar] input,
+.desktop [data-titlebar] select,
+.desktop [data-titlebar] summary,
+.desktop [data-titlebar] [role="menu"],
+.desktop [data-titlebar] details {
+  -webkit-app-region: no-drag;
+}
+.desktop header[data-titlebar].fixed {
+  padding-left: 0;
+}
+.desktop header[data-titlebar].fixed > div {
+  padding-left: max(var(--gutter), 88px);
+}
+.desktop {
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  scrollbar-width: thin;
+}
